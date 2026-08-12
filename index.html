@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Flappy Bey Baki">
+  <meta name="theme-color" content="#4ec0ca">
+  <meta name="format-detection" content="telephone=no">
+  <title>Flappy Bey Baki</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="overlay" class="overlay visible">
+      <div id="start-screen" class="screen">
+        <h1>Flappy Bey Baki</h1>
+        <p class="subtitle">Boruların arasından uç!</p>
+        <div class="high-score-display">Rekor: <span id="menu-high-score">0</span></div>
+        <button id="start-btn" class="btn" type="button">Oyna</button>
+        <p class="hint">Tek dokunuşla zıpla — ritmi tut!</p>
+      </div>
+
+      <div id="gameover-screen" class="screen hidden">
+        <h2>Oyun Bitti</h2>
+        <div class="score-box">
+          <p>Skor: <span id="final-score">0</span></p>
+          <p>Rekor: <span id="final-high-score">0</span></p>
+          <p id="new-record" class="new-record hidden">Yeni rekor!</p>
+        </div>
+        <button id="restart-btn" class="btn" type="button">Tekrar Oyna</button>
+      </div>
+    </div>
+
+    <div id="hud" class="hud hidden">
+      <span id="current-score">0</span>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
